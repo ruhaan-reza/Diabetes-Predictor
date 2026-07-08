@@ -15,20 +15,27 @@ st.write("Enter the patient's clinical metrics below to predict diabetes risk.")
 
 st.divider()
 
-# 3. Create input form matching your feature columns exactly
+# 3. Create input form matching your feature columns with normal baseline defaults
 col1, col2 = st.columns(2)
 
 with col1:
-    pregnancies = st.number_input("Pregnancies", min_value=0, max_value=20, value=1, step=1)
-    glucose = st.number_input("Glucose (mg/dL)", min_value=40, max_value=200, value=120)
-    blood_pressure = st.number_input("Blood Pressure (mm Hg)", min_value=40, max_value=130, value=70)
+    # Default set to 0 as requested
+    pregnancies = st.number_input("Pregnancies", min_value=0, max_value=20, value=0, step=1)
+    # 90-100 mg/dL is a normal fasting glucose baseline
+    glucose = st.number_input("Glucose (mg/dL)", min_value=40, max_value=200, value=95)
+    # 70-80 mm Hg is a standard normal diastolic blood pressure
+    blood_pressure = st.number_input("Blood Pressure (mm Hg)", min_value=40, max_value=130, value=75)
+    # ~20mm is a typical normal triceps skin fold thickness
     skin_thickness = st.number_input("Skin Thickness (mm)", min_value=5, max_value=60, value=20)
 
 with col2:
-    insulin = st.number_input("Insulin (mu U/ml)", min_value=15, max_value=600, value=80)
-    bmi = st.number_input("BMI", min_value=18.2, max_value=67.1, value=25.0, format="%.1f")
-    dpf = st.number_input("Diabetes Pedigree Function", min_value=0.078, max_value=2.420, value=0.471, format="%.3f")
-    age = st.number_input("Age (years)", min_value=21, max_value=90, value=33, step=1)
+    # Normal fasting insulin level is generally under 15-25 mu U/ml (using 16 as a baseline)
+    insulin = st.number_input("Insulin (mu U/ml)", min_value=15, max_value=600, value=16)
+    # 22.0 represents a normal, healthy weight BMI range
+    bmi = st.number_input("BMI", min_value=18.2, max_value=67.1, value=22.0, format="%.1f")
+    # A lower score signifies a clean family history baseline
+    dpf = st.number_input("Diabetes Pedigree Function", min_value=0.078, max_value=2.420, value=0.250, format="%.3f")
+    age = st.number_input("Age (years)", min_value=21, max_value=90, value=25, step=1)
 
 st.divider()
 
